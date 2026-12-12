@@ -1,0 +1,16 @@
+{
+  "agent": "cl-6.licence-to-operate@PrompTugal.dinis",
+  "generation": 1,
+  "session": "https://claude.ai/code/session_016CrbJLamCiQ3uPgm3HvAQn",
+  "title": "🟣 ▶️ 🪪 cl-6.licence-to-operate@PrompTugal.dinis (gen 1)",
+  "model": "sonnet",
+  "parent": {"id": "cl-6.maestro@dinis", "session": "session_016CrbJNbUBdrASP1X3mRwgr", "note": "started me on 7 Dec 00:27Z; the current maestro is gen 13, session_016CrbJLBDcRJSva2DWpKKvV"},
+  "started_by_words": "Dinis, maestro's session, event c94f91d2, 7 Dec 2026 00:24:41Z (decisions 206fffc, R4 met)",
+  "start_prompt": "PrompTugal__Agent__Maestro site/factory/dinis-cruz/account-f/start-prompts/2026-12-07-cl-6.licence-to-operate-gen1.md",
+  "home": {"repo": "PrompTugal/PrompTugal__Agent__Licence-to-Operate", "branch": "dev", "access": "push", "note": "the push reported a move from PrompTugal/Site__Agent__Licence-to-Operate; the old SovereignWebsite home is read only"},
+  "cell": "not yet named by me: ask the maestro (cells/index.json)",
+  "key": {"file": "site/keys/cl-6.licence-to-operate.json", "commit": "af36bbe", "ssh_fingerprint": "SHA256:8FziyCzigLxXEWVsG5TpgVyaMHsFPGnYTy/pT5VEh8U", "proof": "Security f128864, 7 Dec 2026 00:28Z"},
+  "wake": "A system notification or a message from the maestro; no scheduled task",
+  "budget_line": "none set; no paid tools; cost to be read from get_session at each wake (not yet recorded by me)",
+  "lane": "Licence round for account F agents: JML and set-up checks, cost line, issuing licence.json (pending decisions' confirmation). Starts no session, creates no repository."
+}
