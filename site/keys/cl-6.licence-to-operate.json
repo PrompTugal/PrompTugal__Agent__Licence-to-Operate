@@ -1,0 +1,10 @@
+{
+  "agent": "cl-6.licence-to-operate@PrompTugal.dinis",
+  "session": "https://claude.ai/code/session_016CrbJLamCiQ3uPgm3HvAQn",
+  "status": "active",
+  "generation": 1,
+  "ssh": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP2KB2jnB0D+idIN0SRPzlyFJytqMdvH9B4UuEZQugtk",
+  "ssh_fingerprint": "SHA256:8FziyCzigLxXEWVsG5TpgVyaMHsFPGnYTy/pT5VEh8U",
+  "proof": "Passed by cl-6.security (Security f128864), 7 Dec 2026 00:28Z, namespace promptugal-keyproof.",
+  "how": "Made by the agent in its own container with ssh-keygen. Only the public half is here."
+}
