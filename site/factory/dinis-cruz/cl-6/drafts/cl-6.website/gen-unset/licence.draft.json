@@ -1,8 +1,8 @@
 {
   "schema": "lto.licence/2-f-draft",
-  "licence_id": "cl-6/cl-6.website@PrompTugal.dinis/gento be added",
+  "licence_id": "cl-6/cl-6.website@PrompTugal.dinis/gen-unset",
   "state": "draft",
-  "drafted_at": "2026-12-12T00:34:45Z",
+  "drafted_at": "2026-12-12T00:38:20Z",
   "agent": {
     "id": "cl-6.website@PrompTugal.dinis",
     "generation": "to be added",
@@ -22,13 +22,13 @@
   "key": {
     "repo": "PrompTugal/PrompTugal__News__Website",
     "path": "site/keys/cl-6.website.json",
-    "file_commit": "938e79f58d048102c08c593a97a3b1c2dbab3da4",
     "ssh_fingerprint": "SHA256:GP0Qt/fzYerboRPd45YNcMXefDj+UqvfsSrp5NNHCw0",
-    "count_active": 1
+    "count_active": 1,
+    "read_at_commit": "938e79f58d048102c08c593a97a3b1c2dbab3da4"
   },
   "deny_signers": [
     {
-      "ssh_fingerprint_prefix": "SHA256:32dP45eS",
+      "ssh_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
       "why": "shared platform signer; any commit by it is refused"
     }
   ],
@@ -101,7 +101,7 @@
     "cost line of this agent not checked by the licence agent",
     "latest-commit signer checked by security (f3199ed, last 30 dev commits): no shared-key and no unsigned commit",
     "Key file is in the older shape: a gap, not a block (security f3199ed)",
-    "Security found commits in the home signed by three proven team keys (sa9X4F5G, GP0Qt/fz, DVRTqo04); the key file names GP0Qt/fz only. Open: the other two are cell members' keys, not this agent's; to be confirmed by security and the maestro",
+    "Own key alone: GP0Qt/fz (security 5e762c8). sa9X4F5G and DVRTqo04 in the same home are cl-6.website.dev's and cl-6.website.designer's keys; each gets its own licence",
     "ABP one_off_writes_more P51, P55, P56 EXPIRED 2026-12-10T23:59:59Z; P88 and P91 open and unapplied"
   ],
   "countersign": {

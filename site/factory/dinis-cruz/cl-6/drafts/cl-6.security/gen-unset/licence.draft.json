@@ -1,13 +1,13 @@
 {
   "schema": "lto.licence/2-f-draft",
-  "licence_id": "cl-6/cl-6.homepage@PrompTugal.dinis/gento be added",
+  "licence_id": "cl-6/cl-6.security@PrompTugal.dinis/gen-unset",
   "state": "draft",
-  "drafted_at": "2026-12-12T00:34:45Z",
+  "drafted_at": "2026-12-12T00:38:20Z",
   "agent": {
-    "id": "cl-6.homepage@PrompTugal.dinis",
+    "id": "cl-6.security@PrompTugal.dinis",
     "generation": "to be added",
-    "session_id": "session_016CrbJLfLJ3ki1qjwkD7KFR",
-    "cell": "AgileCell__Sites__Website (member of cell.website.f)"
+    "session_id": "session_016CrbJNg1XgTNMAitqrwF7p",
+    "cell": "not stated in the register (maestro to add)"
   },
   "issuer": {
     "id": "cl-6.licence-to-operate@PrompTugal.dinis",
@@ -20,15 +20,15 @@
     }
   },
   "key": {
-    "repo": "PrompTugal/AgileCell__Sites__PrompTugal-Homepage",
-    "path": "site/keys/cl-6.homepage.json",
-    "file_commit": "bbebd44860f3b35d1bc652d7108c120e50878daa",
-    "ssh_fingerprint": "SHA256:hoxx4LD5CMnjAnm2g3U3WNja8Tbpn7AkmxVI2G5OeW4",
-    "count_active": 1
+    "repo": "PrompTugal/PrompTugal__Agent__Security",
+    "path": "site/keys/cl-6.security.json",
+    "ssh_fingerprint": "SHA256:BXbhW7mradA+vPNGbQV/ADh5MWM8cUw2I1OdQIjA9hw",
+    "count_active": 1,
+    "read_at_commit": "f9ab4dd45accf42287a2ca10793f01eda85aa5c2"
   },
   "deny_signers": [
     {
-      "ssh_fingerprint_prefix": "SHA256:32dP45eS",
+      "ssh_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
       "why": "shared platform signer; any commit by it is refused"
     }
   ],
@@ -99,10 +99,7 @@
   "conditions": [
     "register row to be completed by the maestro (generation, cell)",
     "cost line of this agent not checked by the licence agent",
-    "latest-commit signer checked by security (f3199ed, last 30 dev commits): no shared-key and no unsigned commit",
-    "Key file is in the older shape (no status or fingerprint field): a gap, not a block (security f3199ed)",
-    "Home is a cell repository, not an agent-type home",
-    "ABP's only dated entry (2026-12-01T20:57:12Z) is EXPIRED"
+    "latest-commit signer checked by security (f3199ed, last 30 dev commits): no shared-key and no unsigned commit"
   ],
   "countersign": {
     "required": "cl-6.decisions record citing the agent's lane words",

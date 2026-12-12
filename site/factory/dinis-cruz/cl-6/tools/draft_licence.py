@@ -3,18 +3,18 @@
 # usage: python3 -I draft_licence.py <agent-json> <outdir>
 import json,sys,hashlib,subprocess,datetime,os
 spec=json.load(open(sys.argv[1])); out=sys.argv[2]
-SHARED="SHA256:32dP45eS"   # the platform signer (security finding S-2026-12-07-b); prefix as security gave it
+SHARED="SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc"   # the shared platform signer, full fingerprint from cl-6.security (5e762c8)
 T=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 lic={
  "schema":"lto.licence/2-f-draft",
- "licence_id":f"cl-6/{spec['agent']}/gen{spec['generation']}",
+ "licence_id":f"cl-6/{spec['agent']}/"+("gen%s"%spec['generation'] if str(spec['generation']).isdigit() else "gen-unset"),
  "state":"draft",
  "drafted_at":T,
  "agent":{"id":spec['agent'],"generation":spec['generation'],"session_id":spec['session_id'],"cell":spec['cell']},
  "issuer":{"id":"cl-6.licence-to-operate@PrompTugal.dinis","generation":1,"session_id":"session_016CrbJLamCiQ3uPgm3HvAQn",
            "key":{"repo":"PrompTugal/PrompTugal__Agent__Licence-to-Operate","path":"site/keys/cl-6.licence-to-operate.json","ssh_fingerprint":"SHA256:8FziyCzigLxXEWVsG5TpgVyaMHsFPGnYTy/pT5VEh8U"}},
  "key":spec['key'],
- "deny_signers":[{"ssh_fingerprint_prefix":SHARED,"why":"shared platform signer; any commit by it is refused"}],
+ "deny_signers":[{"ssh_fingerprint":SHARED,"why":"shared platform signer; any commit by it is refused"}],
  "validity":{"until_event":"session_archived_or_key_change","expires_at":None},
  "reviews":spec['reviews'],
  "denials":{"source":spec['abp_source'],"ids":["abp:R%d"%i for i in range(1,16)]},

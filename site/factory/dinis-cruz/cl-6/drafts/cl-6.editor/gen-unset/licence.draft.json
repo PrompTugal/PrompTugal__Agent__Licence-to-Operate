@@ -1,8 +1,8 @@
 {
   "schema": "lto.licence/2-f-draft",
-  "licence_id": "cl-6/cl-6.editor@PrompTugal.dinis/gento be added",
+  "licence_id": "cl-6/cl-6.editor@PrompTugal.dinis/gen-unset",
   "state": "draft",
-  "drafted_at": "2026-12-12T00:34:45Z",
+  "drafted_at": "2026-12-12T00:38:20Z",
   "agent": {
     "id": "cl-6.editor@PrompTugal.dinis",
     "generation": "to be added",
@@ -22,13 +22,13 @@
   "key": {
     "repo": "PrompTugal/PrompTugal__Agent__Editor",
     "path": "site/keys/cl-6.editor.json",
-    "file_commit": "f29263cc274f168785f88d73b1f53ce018d09633",
     "ssh_fingerprint": "SHA256:6Zz3EVsfNbltZjMXO+Sa+/LTCxkwfkUxuDXxB/IC7tg",
-    "count_active": 1
+    "count_active": 1,
+    "read_at_commit": "f29263cc274f168785f88d73b1f53ce018d09633"
   },
   "deny_signers": [
     {
-      "ssh_fingerprint_prefix": "SHA256:32dP45eS",
+      "ssh_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
       "why": "shared platform signer; any commit by it is refused"
     }
   ],

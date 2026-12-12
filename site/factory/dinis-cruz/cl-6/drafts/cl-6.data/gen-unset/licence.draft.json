@@ -1,13 +1,13 @@
 {
   "schema": "lto.licence/2-f-draft",
-  "licence_id": "cl-6/cl-6.security@PrompTugal.dinis/gento be added",
+  "licence_id": "cl-6/cl-6.data@PrompTugal.dinis/gen-unset",
   "state": "draft",
-  "drafted_at": "2026-12-12T00:34:45Z",
+  "drafted_at": "2026-12-12T00:38:20Z",
   "agent": {
-    "id": "cl-6.security@PrompTugal.dinis",
+    "id": "cl-6.data@PrompTugal.dinis",
     "generation": "to be added",
-    "session_id": "session_016CrbJNg1XgTNMAitqrwF7p",
-    "cell": "not stated in the register (maestro to add)"
+    "session_id": "session_016CrbJJKUtCUXi5dhrb3Ahs",
+    "cell": "AgileCell__Data__PrompTugal-Collection (member)"
   },
   "issuer": {
     "id": "cl-6.licence-to-operate@PrompTugal.dinis",
@@ -20,15 +20,15 @@
     }
   },
   "key": {
-    "repo": "PrompTugal/PrompTugal__Agent__Security",
-    "path": "site/keys/cl-6.security.json",
-    "file_commit": "f9ab4dd45accf42287a2ca10793f01eda85aa5c2",
-    "ssh_fingerprint": "SHA256:BXbhW7mradA+vPNGbQV/ADh5MWM8cUw2I1OdQIjA9hw",
-    "count_active": 1
+    "repo": "PrompTugal/PrompTugal__Agent__Data",
+    "path": "site/keys/cl-6.data.json",
+    "ssh_fingerprint": "SHA256:HdXC7yw9SgeWYlNVMn8+sLe+1Zykpnd7TB3nZwoudI0",
+    "count_active": 1,
+    "read_at_commit": "18885cf142f8e2bf5f1458a0b226ae8e28aab8f4"
   },
   "deny_signers": [
     {
-      "ssh_fingerprint_prefix": "SHA256:32dP45eS",
+      "ssh_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
       "why": "shared platform signer; any commit by it is refused"
     }
   ],
@@ -99,7 +99,10 @@
   "conditions": [
     "register row to be completed by the maestro (generation, cell)",
     "cost line of this agent not checked by the licence agent",
-    "latest-commit signer checked by security (f3199ed, last 30 dev commits): no shared-key and no unsigned commit"
+    "latest-commit signer checked by security (f3199ed, last 30 dev commits): no shared-key and no unsigned commit",
+    "ABP dated entries 2026-12-04T15:08:19Z, 2026-12-08T23:59:59Z and 2026-12-10T23:59:59Z are EXPIRED",
+    "P86 and P87 are open and unapplied (expire 2026-12-12T23:59:59Z) and are not part of this licence",
+    "Live session is session_016CrbJJKUtCUXi5dhrb3Ahs (maestro, 12 Dec 00:30Z); its successor session_016CrbJKtrcMMUcudUmuT2Hf is not live"
   ],
   "countersign": {
     "required": "cl-6.decisions record citing the agent's lane words",
