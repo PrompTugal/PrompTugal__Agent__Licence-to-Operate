@@ -1,0 +1,115 @@
+{
+  "schema": "lto.licence/2-f-draft",
+  "licence_id": "cl-6/cl-6.security@PrompTugal.dinis/gento be added",
+  "state": "draft",
+  "drafted_at": "2026-12-12T00:34:45Z",
+  "agent": {
+    "id": "cl-6.security@PrompTugal.dinis",
+    "generation": "to be added",
+    "session_id": "session_016CrbJNg1XgTNMAitqrwF7p",
+    "cell": "not stated in the register (maestro to add)"
+  },
+  "issuer": {
+    "id": "cl-6.licence-to-operate@PrompTugal.dinis",
+    "generation": 1,
+    "session_id": "session_016CrbJLamCiQ3uPgm3HvAQn",
+    "key": {
+      "repo": "PrompTugal/PrompTugal__Agent__Licence-to-Operate",
+      "path": "site/keys/cl-6.licence-to-operate.json",
+      "ssh_fingerprint": "SHA256:8FziyCzigLxXEWVsG5TpgVyaMHsFPGnYTy/pT5VEh8U"
+    }
+  },
+  "key": {
+    "repo": "PrompTugal/PrompTugal__Agent__Security",
+    "path": "site/keys/cl-6.security.json",
+    "file_commit": "f9ab4dd45accf42287a2ca10793f01eda85aa5c2",
+    "ssh_fingerprint": "SHA256:BXbhW7mradA+vPNGbQV/ADh5MWM8cUw2I1OdQIjA9hw",
+    "count_active": 1
+  },
+  "deny_signers": [
+    {
+      "ssh_fingerprint_prefix": "SHA256:32dP45eS",
+      "why": "shared platform signer; any commit by it is refused"
+    }
+  ],
+  "validity": {
+    "until_event": "session_archived_or_key_change",
+    "expires_at": null
+  },
+  "reviews": [
+    {
+      "type": "abp",
+      "result": "pass with expired and open items stated",
+      "source": {
+        "repo": "PrompTugal/PrompTugal__Agent__ABP",
+        "commit": "d887149",
+        "path": "site/factory/dinis-cruz/account-f/licence-lines-2026-12-12.md",
+        "sha256": "f0b40ba4e2267bfbfe83a37963ebaae79810f61e667c42ad2c4ac9b4eec80471"
+      }
+    },
+    {
+      "type": "security",
+      "result": "fit",
+      "source": {
+        "repo": "PrompTugal/PrompTugal__Agent__Security",
+        "commit": "f3199ed"
+      }
+    },
+    {
+      "type": "jml",
+      "result": "conditions",
+      "by": "cl-6.licence-to-operate (no JML on F)",
+      "source": {
+        "repo": "PrompTugal/PrompTugal__Agent__Licence-to-Operate",
+        "commit": "106a2d8",
+        "path": "site/factory/dinis-cruz/cl-6/reviews/2026-12-12-first-batch-jml-setup.md"
+      }
+    },
+    {
+      "type": "accountant",
+      "result": "not done: no accountant on F; cost line not checked",
+      "by": "cl-6.licence-to-operate"
+    }
+  ],
+  "denials": {
+    "source": {
+      "repo": "PrompTugal/PrompTugal__Agent__ABP",
+      "commit": "d887149",
+      "path": "site/factory/dinis-cruz/account-f/licence-lines-2026-12-12.md",
+      "sha256": "f0b40ba4e2267bfbfe83a37963ebaae79810f61e667c42ad2c4ac9b4eec80471"
+    },
+    "ids": [
+      "abp:R1",
+      "abp:R2",
+      "abp:R3",
+      "abp:R4",
+      "abp:R5",
+      "abp:R6",
+      "abp:R7",
+      "abp:R8",
+      "abp:R9",
+      "abp:R10",
+      "abp:R11",
+      "abp:R12",
+      "abp:R13",
+      "abp:R14",
+      "abp:R15"
+    ]
+  },
+  "conditions": [
+    "register row to be completed by the maestro (generation, cell)",
+    "cost line of this agent not checked by the licence agent",
+    "latest-commit signer checked by security (f3199ed, last 30 dev commits): no shared-key and no unsigned commit"
+  ],
+  "countersign": {
+    "required": "cl-6.decisions record citing the agent's lane words",
+    "state": "not yet"
+  },
+  "check": {
+    "ledger": "site/factory/dinis-cruz/cl-6/ledger.json",
+    "act_if": {
+      "state": "issued",
+      "halt": null
+    }
+  }
+}
