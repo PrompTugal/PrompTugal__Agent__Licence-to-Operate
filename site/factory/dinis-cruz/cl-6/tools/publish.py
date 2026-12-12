@@ -2,14 +2,22 @@
 # Copy one signed review into licences/<agent>/<genN>/reviews/<reviewer>.json, after verifying the source commit
 # against the reviewer's key at that commit (ssh-keygen). A changed review moves the old one to reviews/superseded/.
 # Run from the repository root. LTO_SCRATCH: where source repositories are cloned (default /tmp/lto).
-# usage: publish.py <repo owner/name> <commit> <src path> <keyfile path in that repo> <agent folder> <genN> <reviewer>
-import sys,subprocess,json,hashlib,os,datetime
-repo,commit,src,keyf,agent,gen,rev=sys.argv[1:8]
+# usage: publish.py <repo owner/name> <commit> <src path> <keyfile path in that repo> <agent folder> <genN|gen-unset> <reviewer> <key commit> <expected ssh fingerprint>
+# F change (security eac1a79): the key is read from <key commit>, fixed in advance and never from <commit> itself, and its SHA256 fingerprint must equal the expected one.
+import sys,subprocess,json,hashlib,os,datetime,re,tempfile
+repo,commit,src,keyf,agent,gen,rev,keycommit,expfp=sys.argv[1:10]
+for _n,_v,_re in (('agent',agent,r'[a-z0-9.@-]+'),('gen',gen,r'gen([0-9]+|-unset)'),('rev',rev,r'[a-z0-9.@-]+')):
+    if not re.fullmatch(_re,_v) or '..' in _v: sys.exit('BAD ARGUMENT '+_n+': '+_v)
+if not re.fullmatch(r'[0-9a-f]{7,40}',keycommit) or not re.fullmatch(r'[0-9a-f]{7,40}',commit): sys.exit('BAD commit argument')
+if not re.fullmatch(r'SHA256:[A-Za-z0-9+/]{43}',expfp): sys.exit('BAD expected fingerprint')
 S=os.environ.get('LTO_SCRATCH','/tmp/lto'); os.makedirs(S,exist_ok=True); name=repo.split('/')[1]; d=f'{S}/src-{name}'
 if not os.path.isdir(d): subprocess.run(['git','clone','-q','--depth','1','-b','dev',f'https://github.com/{repo}',d],check=True)
 subprocess.run(['git','-C',d,'fetch','-q','origin','dev'],check=True)
 subprocess.run(['git','-C',d,'fetch','-q','--depth','50','origin','dev'],check=False)
-k=json.loads(subprocess.check_output(['git','-C',d,'show',f'{commit}:{keyf}']))
+k=json.loads(subprocess.check_output(['git','-C',d,'show',f'{keycommit}:{keyf}']))
+_t=tempfile.mktemp(); open(_t,'w').write(k['ssh']+'\n')
+_fp=subprocess.check_output(['ssh-keygen','-lf',_t]).decode().split()[1]; os.remove(_t)
+if _fp!=expfp: sys.exit('KEY FINGERPRINT MISMATCH: file has '+_fp+', expected '+expfp)
 al=f'{S}/allowed-{rev}'; open(al,'w').write(f"reviewer {k['ssh']}\n")  # fixed principal: some agent names hold spaces
 v=subprocess.run(['git','-C',d,'-c','gpg.ssh.program=ssh-keygen','-c',f'gpg.ssh.allowedSignersFile={al}','verify-commit',commit],capture_output=True,text=True)
 # Pass only when git exits 0 AND ssh-keygen names the expected principal: a commit signed by any other key also prints
